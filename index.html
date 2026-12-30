@@ -34,10 +34,10 @@
     }
 
     header {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -50,38 +50,38 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .title-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .badge-118 {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #ff85b8, #9b87f5);
       color: #fff;
       font-weight: 800;
       display: grid;
       place-items: center;
-      font-size: 15px;
+      font-size: 14px;
       box-shadow: 0 4px 12px rgba(255, 126, 182, 0.35);
       flex-shrink: 0;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: #3a2b4c;
     }
 
     .subtitle {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
+      margin: 1px 0 0;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -89,15 +89,15 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .search-input {
-      padding: 9px 14px;
+      padding: 8px 13px;
       border: 2px solid var(--border);
       border-radius: 999px;
-      font-size: 0.9rem;
-      min-width: 245px;
+      font-size: 0.88rem;
+      min-width: 210px;
       background: #fff;
       color: var(--text);
       outline: none;
@@ -110,15 +110,16 @@
     }
 
     .btn {
-      padding: 9px 15px;
+      padding: 8px 13px;
       border-radius: 999px;
       border: 2px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s, background 0.15s, border-color 0.15s;
+      white-space: nowrap;
     }
 
     .btn:hover {
@@ -137,18 +138,38 @@
       filter: brightness(1.04);
     }
 
+    /* 上部を閉じたときの状態 */
+    body.top-collapsed .collapsible-top {
+      display: none;
+    }
+
+    body.top-collapsed header {
+      padding: 8px 14px;
+    }
+
+    body.top-collapsed .badge-118 {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    body.top-collapsed h1 {
+      font-size: 1rem;
+    }
+
     main {
       max-width: 1480px;
       margin: 0 auto;
-      padding: 18px 20px 52px;
+      padding: 14px 16px 48px;
     }
 
     .filter-card {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
@@ -157,12 +178,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .filter-title {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: #46335c;
     }
@@ -172,24 +193,24 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     .category-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .cat-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 2px solid rgba(255, 255, 255, 0.9);
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #3a2b4c;
       cursor: pointer;
@@ -210,8 +231,8 @@
     }
 
     .category-detail-panel {
-      margin-top: 14px;
-      padding: 14px 16px;
+      margin-top: 12px;
+      padding: 12px 14px;
       border-radius: 14px;
       background: var(--surface-alt);
       border: 2px dashed #dfd3ff;
@@ -223,34 +244,80 @@
 
     .category-detail-panel h3 {
       margin: 0 0 6px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: #4b3575;
     }
 
-    .category-detail-panel ul {
-      margin: 6px 0 10px;
-      padding-left: 20px;
+    /* 拡大縮小バー＆表エリア */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .category-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff0f7;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .zoom-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #5b3b82;
+      min-width: 46px;
+      text-align: center;
+    }
+
+    .zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #462c63;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .zoom-btn:hover {
+      background: #ffe6f2;
     }
 
     .table-scroll {
       overflow-x: auto;
+      overflow-y: auto;
+      max-height: 78vh;
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .zoom-stage {
+      display: inline-block;
+      transform-origin: top left;
+      transition: transform 0.14s ease-out;
     }
 
     .periodic-grid {
       display: grid;
       grid-template-columns: 38px repeat(18, minmax(66px, 1fr));
       gap: 6px;
-      min-width: 1260px;
+      width: 1280px;
     }
 
     .axis-label {
@@ -280,7 +347,7 @@
     }
 
     .element-card:hover {
-      transform: translateY(-3px) scale(1.02);
+      transform: translateY(-2px);
       box-shadow: 0 8px 16px rgba(130, 90, 160, 0.18);
       z-index: 2;
     }
@@ -388,7 +455,7 @@
 
     .modal-head h2 {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: #462c63;
     }
 
@@ -397,7 +464,7 @@
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin: 8px 0 16px;
       border: 2px solid var(--border);
       border-radius: 14px;
@@ -436,7 +503,7 @@
 
     .modal-section h3 {
       margin: 0 0 8px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #5b3b82;
       display: inline-block;
       background: #fff0f7;
@@ -464,6 +531,16 @@
       color: #4b2e6e;
       margin-bottom: 10px;
     }
+
+    @media (max-width: 640px) {
+      .search-input {
+        min-width: 100%;
+      }
+      .btn {
+        padding: 7px 11px;
+        font-size: 0.8rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -473,19 +550,20 @@
         <div class="badge-118">118</div>
         <div>
           <h1>元素の周期表</h1>
-          <p class="subtitle">全118元素・かわいい表でくわしい説明＆覚え方ガイド</p>
+          <p class="subtitle collapsible-top">全118元素・かわいい表でくわしい説明＆覚え方ガイド</p>
         </div>
       </div>
       <div class="controls-top">
-        <input type="search" id="searchInput" class="search-input" placeholder="番号・記号・元素名・発見者で検索（例：水素, Fe, キュリー）" />
-        <button type="button" id="openGuideBtn" class="btn">全10分類の表</button>
-        <button type="button" id="openMnemonicBtn" class="btn btn-primary">覚え方ガイド表</button>
+        <button type="button" id="toggleTopBtn" class="btn">▲ 上を閉じる</button>
+        <input type="search" id="searchInput" class="search-input collapsible-top" placeholder="番号・記号・元素名・発見者で検索" />
+        <button type="button" id="openGuideBtn" class="btn collapsible-top">全10分類の表</button>
+        <button type="button" id="openMnemonicBtn" class="btn btn-primary collapsible-top">覚え方ガイド表</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="filter-card" aria-label="元素の分類フィルター">
+    <section class="filter-card collapsible-top" aria-label="元素の分類フィルター">
       <div class="filter-header">
         <span class="filter-title">元素の分類（クリックで強調表示＆共通点を表示）</span>
         <div class="filter-actions">
@@ -497,8 +575,20 @@
       <div id="categoryDetailPanel" class="category-detail-panel" hidden></div>
     </section>
 
-    <section class="table-scroll" aria-label="元素周期表">
-      <div id="periodicGrid" class="periodic-grid"></div>
+    <div class="table-toolbar">
+      <div class="zoom-controls" aria-label="表の拡大縮小">
+        <button type="button" id="zoomOutBtn" class="zoom-btn" title="縮小">－</button>
+        <span id="zoomLabel" class="zoom-label">100%</span>
+        <button type="button" id="zoomInBtn" class="zoom-btn" title="拡大">＋</button>
+        <button type="button" id="zoomResetBtn" class="btn" style="padding:4px 10px; font-size:0.76rem;">リセット</button>
+      </div>
+      <span class="subtitle" style="margin:0;">指やスクロールで上下左右に動かせるよ</span>
+    </div>
+
+    <section class="table-scroll" id="tableScroll" aria-label="元素周期表">
+      <div id="zoomStage" class="zoom-stage">
+        <div id="periodicGrid" class="periodic-grid"></div>
+      </div>
     </section>
   </main>
 
@@ -906,17 +996,46 @@
     let selectedCategory = null;
     let searchQuery = "";
     let currentModalIndex = null;
+    let zoomScale = 0.6;
 
     const periodicGrid = document.getElementById("periodicGrid");
+    const zoomStage = document.getElementById("zoomStage");
+    const zoomLabel = document.getElementById("zoomLabel");
     const categoryButtons = document.getElementById("categoryButtons");
     const categoryDetailPanel = document.getElementById("categoryDetailPanel");
     const visibleCount = document.getElementById("visibleCount");
     const searchInput = document.getElementById("searchInput");
     const resetFilterBtn = document.getElementById("resetFilterBtn");
+    const toggleTopBtn = document.getElementById("toggleTopBtn");
 
     const elementModal = document.getElementById("elementModal");
     const guideModal = document.getElementById("guideModal");
     const mnemonicModal = document.getElementById("mnemonicModal");
+
+    function applyZoom() {
+      zoomStage.style.transform = `scale(${zoomScale})`;
+      zoomLabel.textContent = `${Math.round(zoomScale * 100)}%`;
+    }
+
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      zoomScale = Math.min(1.5, Number((zoomScale + 0.1).toFixed(2)));
+      applyZoom();
+    });
+
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      zoomScale = Math.max(0.3, Number((zoomScale - 0.1).toFixed(2)));
+      applyZoom();
+    });
+
+    document.getElementById("zoomResetBtn").addEventListener("click", () => {
+      zoomScale = window.innerWidth <= 640 ? 0.6 : 1.0;
+      applyZoom();
+    });
+
+    toggleTopBtn.addEventListener("click", () => {
+      const collapsed = document.body.classList.toggle("top-collapsed");
+      toggleTopBtn.textContent = collapsed ? "▼ 上を開く" : "▲ 上を閉じる";
+    });
 
     function matchesSearch(el) {
       if (!searchQuery.trim()) return true;
@@ -1199,6 +1318,8 @@
       }
     });
 
+    zoomScale = window.innerWidth <= 640 ? 0.6 : 1.0;
+    applyZoom();
     updateAll();
   </script>
 </body>
