@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元素の周期表（全118元素・かわいい表＆覚え方ガイド）</title>
+  <style>
+    :root {
+      --bg: #fff9fc;
+      --surface: #ffffff;
+      --surface-soft: #fff0f7;
+      --surface-alt: #f7f4ff;
+      --text: #332940;
+      --muted: #6e627d;
+      --border: #f2d9e6;
+      --accent: #ff7eb6;
+      --accent-hover: #f262a0;
+      --accent-2: #8b7cf6;
+      --shadow: 0 8px 24px rgba(180, 120, 160, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background: linear-gradient(180deg, #fff7fb 0%, #f6f3ff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-118 {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ff85b8, #9b87f5);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(255, 126, 182, 0.35);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #3a2b4c;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      min-width: 245px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 126, 182, 0.2);
+    }
+
+    .btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7eb6, #9b87f5);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(155, 135, 245, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+    }
+
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 20px 52px;
+    }
+
+    .filter-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #46335c;
+    }
+
+    .filter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .category-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #3a2b4c;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(120, 90, 140, 0.08);
+      transition: transform 0.12s, box-shadow 0.12s, opacity 0.15s;
+    }
+
+    .cat-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cat-btn.active {
+      box-shadow: 0 0 0 3px #ff7eb6;
+    }
+
+    .cat-btn.dimmed {
+      opacity: 0.52;
+    }
+
+    .category-detail-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 2px dashed #dfd3ff;
+    }
+
+    .category-detail-panel[hidden] {
+      display: none;
+    }
+
+    .category-detail-panel h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #4b3575;
+    }
+
+    .category-detail-panel ul {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+
+    .category-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .periodic-grid {
+      display: grid;
+      grid-template-columns: 38px repeat(18, minmax(66px, 1fr));
+      gap: 6px;
+      min-width: 1260px;
+    }
+
+    .axis-label {
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #7a5c9e;
+      background: #faf5ff;
+      border-radius: 10px;
+      user-select: none;
+    }
+
+    .element-card {
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding: 6px 7px;
+      min-height: 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(130, 100, 150, 0.08);
+      transition: transform 0.14s, box-shadow 0.14s, opacity 0.15s;
+      text-align: left;
+      color: #332940;
+    }
+
+    .element-card:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 16px rgba(130, 90, 160, 0.18);
+      z-index: 2;
+    }
+
+    .element-card.dimmed {
+      opacity: 0.24;
+    }
+
+    .element-card.highlighted {
+      box-shadow: 0 0 0 3px #ff69a8;
+    }
+
+    .el-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      opacity: 0.82;
+    }
+
+    .el-symbol {
+      font-size: 1.06rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .el-name {
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .series-spacer {
+      grid-column: 1 / -1;
+      height: 10px;
+    }
+
+    .series-label {
+      grid-column: 1 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #6f4e8c;
+      background: #fff0f7;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    /* ゆめかわパステル分類カラー */
+    .cat-alkali-metal { background: #ffd6e7; }
+    .cat-alkaline-earth { background: #ffe3cc; }
+    .cat-transition-metal { background: #fff4bd; }
+    .cat-post-transition { background: #d5f5e3; }
+    .cat-metalloid { background: #ccf5ee; }
+    .cat-nonmetal { background: #d6ecff; }
+    .cat-halogen { background: #dfe3ff; }
+    .cat-noble-gas { background: #eedbff; }
+    .cat-lanthanide { background: #ffd9f0; }
+    .cat-actinide { background: #f3d9ff; }
+
+    /* モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 45, 85, 0.42);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 22px 48px rgba(95, 55, 125, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #462c63;
+    }
+
+    /* かわいい説明テーブル */
+    .cute-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+      margin: 8px 0 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .cute-table th {
+      background: linear-gradient(90deg, #ffe6f2, #ede6ff);
+      color: #462c63;
+      font-weight: 800;
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--border);
+      width: 28%;
+    }
+
+    .cute-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f7e6ef;
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    .cute-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cute-table tr:nth-child(even) td {
+      background: #fffafd;
+    }
+
+    .modal-section {
+      margin-bottom: 16px;
+    }
+
+    .modal-section h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: #5b3b82;
+      display: inline-block;
+      background: #fff0f7;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 2px dashed var(--border);
+      padding-top: 14px;
+      margin-top: 16px;
+    }
+
+    .goro-banner {
+      background: linear-gradient(135deg, #fff0f7, #f2ecff);
+      border: 2px solid #e7d6ff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+      color: #4b2e6e;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <div class="badge-118">118</div>
+        <div>
+          <h1>元素の周期表</h1>
+          <p class="subtitle">全118元素・かわいい表でくわしい説明＆覚え方ガイド</p>
+        </div>
+      </div>
+      <div class="controls-top">
+        <input type="search" id="searchInput" class="search-input" placeholder="番号・記号・元素名・発見者で検索（例：水素, Fe, キュリー）" />
+        <button type="button" id="openGuideBtn" class="btn">全10分類の表</button>
+        <button type="button" id="openMnemonicBtn" class="btn btn-primary">覚え方ガイド表</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="filter-card" aria-label="元素の分類フィルター">
+      <div class="filter-header">
+        <span class="filter-title">元素の分類（クリックで強調表示＆共通点を表示）</span>
+        <div class="filter-actions">
+          <span id="visibleCount">表示中: 118 / 118 元素</span>
+          <button type="button" id="resetFilterBtn" class="btn">すべて表示</button>
+        </div>
+      </div>
+      <div id="categoryButtons" class="category-buttons"></div>
+      <div id="categoryDetailPanel" class="category-detail-panel" hidden></div>
+    </section>
+
+    <section class="table-scroll" aria-label="元素周期表">
+      <div id="periodicGrid" class="periodic-grid"></div>
+    </section>
+  </main>
+
+  <!-- 元素詳細モーダル（かわいい表形式） -->
+  <div id="elementModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="elModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="elModalTitle">元素名</h2>
+          <div id="elModalSub" class="subtitle"></div>
+        </div>
+        <button type="button" id="closeElModalBtn" class="btn">閉じる</button>
+      </div>
+
+      <table class="cute-table">
+        <tbody>
+          <tr>
+            <th>原子番号 / 記号</th>
+            <td id="elModalNumSym"></td>
+          </tr>
+          <tr>
+            <th>原子量（目安）</th>
+            <td id="elModalMass"></td>
+          </tr>
+          <tr>
+            <th>周期 / 族 / 分類</th>
+            <td id="elModalGroup"></td>
+          </tr>
+          <tr>
+            <th>発見者 / 発見年</th>
+            <td id="elModalDisc"></td>
+          </tr>
+          <tr>
+            <th>名前の由来</th>
+            <td id="elModalOrigin"></td>
+          </tr>
+          <tr>
+            <th>性質・特徴と用途</th>
+            <td id="elModalDesc"></td>
+          </tr>
+          <tr>
+            <th>この分類の共通点</th>
+            <td id="elModalCatCommon"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="modal-footer">
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="prevElBtn" class="btn">← 前の元素</button>
+          <button type="button" id="nextElBtn" class="btn">次の元素 →</button>
+        </div>
+        <button type="button" id="closeElModalBottomBtn" class="btn btn-primary">完了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全10分類の表モーダル -->
+  <div id="guideModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="guideModalTitle">全10分類の共通点表</h2>
+        <button type="button" id="closeGuideModalBtn" class="btn">閉じる</button>
+      </div>
+      <div id="guideModalContent"></div>
+    </div>
+  </div>
+
+  <!-- 覚え方ガイド表モーダル -->
+  <div id="mnemonicModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="mnemonicModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="mnemonicModalTitle">元素の覚え方ガイド表</h2>
+        <button type="button" id="closeMnemonicModalBtn" class="btn">閉じる</button>
+      </div>
+
+      <div class="modal-section">
+        <h3>1〜20番（横の順番・定番語呂合わせ）</h3>
+        <div class="goro-banner">「水兵リーベ 僕の船 七曲がるシップ スクラークか」</div>
+        <table class="cute-table">
+          <thead>
+            <tr>
+              <th>番号</th>
+              <th>元素記号・名前</th>
+              <th>語呂合わせ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1〜5</td>
+              <td>H, He, Li, Be, B（水・ヘリ・リチ・ベリ・ホウ）</td>
+              <td>水兵リーベ</td>
+            </tr>
+            <tr>
+              <td>6〜10</td>
+              <td>C, N, O, F, Ne（炭・窒・酸・フッ・ネ）</td>
+              <td>僕の船</td>
+            </tr>
+            <tr>
+              <td>11〜15</td>
+              <td>Na, Mg, Al, Si, P（ナ・マ・アル・シ・リ）</td>
+              <td>七曲がるシップ</td>
+            </tr>
+            <tr>
+              <td>16〜20</td>
+              <td>S, Cl, Ar, K, Ca（硫・塩・アル・カ・カル）</td>
+              <td>スクラークか</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <h3>縦の列（族・性質が似たグループ）の覚え方表</h3>
+        <table class="cute-table">
+          <thead>
+            <tr>
+              <th>グループ</th>
+              <th>含まれる元素</th>
+              <th>覚え方</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1族（アルカリ金属）</td>
+              <td>Li, Na, K, Rb, Cs, Fr</td>
+              <td>りなかるい せふ</td>
+            </tr>
+            <tr>
+              <td>2族（アルカリ土類金属）</td>
+              <td>Be, Mg, Ca, Sr, Ba, Ra</td>
+              <td>べまかすばら</td>
+            </tr>
+            <tr>
+              <td>17族（ハロゲン）</td>
+              <td>F, Cl, Br, I, At</td>
+              <td>ふっくらブラインて</td>
+            </tr>
+            <tr>
+              <td>18族（貴ガス）</td>
+              <td>He, Ne, Ar, Kr, Xe, Rn, Og</td>
+              <td>へねあるきせんお</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <h3>縦横の並び方のポイント表</h3>
+        <table class="cute-table">
+          <tbody>
+            <tr>
+              <th>横の行（周期）</th>
+              <td>電子殻の数が同じ元素が並び、原子番号順に折り返します。</td>
+            </tr>
+            <tr>
+              <th>縦の列（族）</th>
+              <td>価電子や化学的性質が似た元素がそろうように並んでいます。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = {
+      "alkali-metal": {
+        label: "アルカリ金属",
+        css: "cat-alkali-metal",
+        summary: "水素を除く1族元素。やわらかい金属で、水と激しく反応します。",
+        points: [
+          "価電子が1個で、1価の陽イオンになりやすい",
+          "空気中で酸化されやすく、水と反応して強いアルカリ性を示す",
+          "融点が低く、やわらかいものが多い"
+        ],
+        examples: "Li, Na, K"
+      },
+      "alkaline-earth": {
+        label: "アルカリ土類金属",
+        css: "cat-alkaline-earth",
+        summary: "2族元素。2価の陽イオンになりやすい金属群です。",
+        points: [
+          "価電子が2個で、化合物中では主に+2の酸化数をとる",
+          "炎色反応を示す元素が多い（Ca：橙赤色、Sr：紅色、Ba：黄緑色）",
+          "生体や建材、花火などで幅広く利用される"
+        ],
+        examples: "Be, Mg, Ca"
+      },
+      "transition-metal": {
+        label: "遷移金属",
+        css: "cat-transition-metal",
+        summary: "周期表の中央（3〜11族など）に位置し、内側の電子殻が埋まりながら変化する金属元素群です。",
+        points: [
+          "複数の酸化数をとることが多く、色のある化合物を作りやすい",
+          "融点が高く、構造材料や触媒として重要",
+          "磁性や導電性に優れた元素が多い"
+        ],
+        examples: "Fe, Cu, Zn, Au, Pt"
+      },
+      "post-transition": {
+        label: "ポスト遷移金属",
+        css: "cat-post-transition",
+        summary: "遷移金属の右側に位置する金属元素で、非金属との境界に近い性質を持ちます。",
+        points: [
+          "遷移金属より融点が低めで、加工しやすいものが多い",
+          "両性元素を含むものがある",
+          "合金、はんだ、配線、遮蔽材などに使われる"
+        ],
+        examples: "Al, Sn, Pb"
+      },
+      "metalloid": {
+        label: "半金属",
+        css: "cat-metalloid",
+        summary: "金属と非金属の中間的な電気的・化学的性質を示す元素群です。",
+        points: [
+          "電気を通す性質が金属と非金属の中間で、半導体の基盤になる",
+          "不純物を少し混ぜることで電気の流れを制御できる",
+          "周期表の階段状の境界付近に並んでいる"
+        ],
+        examples: "B, Si, Ge"
+      },
+      "nonmetal": {
+        label: "非金属",
+        css: "cat-nonmetal",
+        summary: "金属光沢や高い電気伝導性を持たず、共有結合を作りやすい元素群です。",
+        points: [
+          "常温で気体またはもろい固体が多く、展性・延性は乏しい",
+          "他の元素と電子を共有して分子やネットワークを作る",
+          "生命を構成する基本元素が多く含まれる"
+        ],
+        examples: "H, C, N, O"
+      },
+      "halogen": {
+        label: "ハロゲン",
+        css: "cat-halogen",
+        summary: "17族元素。「塩を作るもの」という意味を持ち、反応性の高い非金属群です。",
+        points: [
+          "価電子が7個で、1価の陰イオンになりやすい",
+          "単体は二原子分子を作り、強い酸化力を持つ",
+          "金属と反応して塩を作りやすい"
+        ],
+        examples: "F, Cl, Br, I"
+      },
+      "noble-gas": {
+        label: "貴ガス",
+        css: "cat-noble-gas",
+        summary: "18族元素。最外殻電子が安定しており、化学的に極めて反応しにくい気体元素群です。",
+        points: [
+          "単原子分子として存在し、無色・無臭の気体である",
+          "他の元素と化合物を作りにくい",
+          "放電すると特徴的な光を放つため照明やサインにも使われる"
+        ],
+        examples: "He, Ne, Ar"
+      },
+      "lanthanide": {
+        label: "ランタノイド",
+        css: "cat-lanthanide",
+        summary: "原子番号57〜71の15元素。レアアースの中心をなす似た性質の金属群です。",
+        points: [
+          "4f軌道に電子が満たされていくため、性質が互いに非常によく似ている",
+          "＋3価のイオンになりやすい",
+          "強力な磁石、蛍光体、レーザーなどに欠かせない"
+        ],
+        examples: "La, Nd, Gd"
+      },
+      "actinide": {
+        label: "アクチノイド",
+        css: "cat-actinide",
+        summary: "原子番号89〜103の15元素。すべて放射性元素からなる重い金属群です。",
+        points: [
+          "5f軌道が埋まっていく元素群で、全元素が放射性同位体を持つ",
+          "ウランやプルトニウムなど原子力や研究に関わる元素を含む",
+          "原子番号が大きい元素の多くは人工的に合成された"
+        ],
+        examples: "Ac, Th, U"
+      }
+    };
+
+    const RAW_ELEMENTS = [
+      [1, "H", "水素", 1, 1, "nonmetal", "1.008", "ヘンリー・キャヴェンディッシュ", "1766年", "ギリシャ語の「水（hydro）」＋「作る（genes）」", "宇宙で最も多い元素。燃料電池、アンモニア合成、ロケット燃料などに利用されます。"],
+      [2, "He", "ヘリウム", 1, 18, "noble-gas", "4.0026", "ピエール・ジャンセン / ウィリアム・ラムゼー", "1868年（太陽スペクトル）/ 1895年（地球上）", "ギリシャ語の太陽神「ヘリオス（Helios）」", "非常に軽く燃えにくい気体。超電導磁石の冷却や気球・飛行船に使われます。"],
+      [3, "Li", "リチウム", 2, 1, "alkali-metal", "6.94", "ヨハン・オーガスト・アルフェドソン", "1817年", "ギリシャ語の「石（lithos）」", "最も軽い金属元素。リチウムイオン電池や耐熱ガラス、医薬品などに広く使われます。"],
+      [4, "Be", "ベリリウム", 2, 2, "alkaline-earth", "9.0122", "ルイ＝ニコラ・ヴォークラン", "1798年", "緑柱石（ベリル：Beryl）に由来", "軽く剛性が高い金属。X線窓や航空宇宙部品、銅合金の添加剤などに使われます。"],
+      [5, "B", "ホウ素", 2, 13, "metalloid", "10.81", "ジョセフ・ルイ・ゲイ＝リュサック / ルイ・ジャック・テナール / ハンフリー・デービー", "1808年", "ホウ砂（Borax）に由来", "硬い半金属。耐熱ガラス（パイレックス）や半導体ドーパント、洗剤成分などに使われます。"],
+      [6, "C", "炭素", 2, 14, "nonmetal", "12.011", "古代から知られる", "古代", "ラテン語の「木炭（carbo）」", "有機化合物の骨格となる元素。ダイヤモンド、黒鉛、カーボンナノチューブなど多彩な同素体を持ちます。"],
+      [7, "N", "窒素", 2, 15, "nonmetal", "14.007", "ダニエル・ラザフォード", "1772年", "ギリシャ語で「硝石を作るもの（nitron genes）」", "地球大気の約78%を占める気体。肥料の原料や食品包装の酸化防止、液体窒素による冷却に使われます。"],
+      [8, "O", "酸素", 2, 16, "nonmetal", "15.999", "カール・ヴィルヘルム・シェーレ / ジョゼフ・プリーストリー", "1774年頃", "ギリシャ語の「酸（oxys）」＋「作る（genes）」", "呼吸や燃焼に不可欠な気体。医療用酸素や製鉄、溶接などに広く利用されます。"],
+      [9, "F", "フッ素", 2, 17, "halogen", "18.998", "アンリ・モアッサン", "1886年", "蛍石（フローライト：Fluorite）に由来", "全元素中で最大の電気陰性度を持ち非常に反応性が高い元素。歯磨き粉の虫歯予防やフッ素樹脂に使われます。"],
+      [10, "Ne", "ネオン", 2, 18, "noble-gas", "20.180", "ウィリアム・ラムゼー / モリス・トラバース", "1898年", "ギリシャ語の「新しい（neos）」", "放電すると赤橙色に光る貴ガス。ネオンサインやプラズマ表示管、ガスレーザーなどに使われます。"],
+      [11, "Na", "ナトリウム", 3, 1, "alkali-metal", "22.990", "ハンフリー・デービー", "1807年", "ソーダ（Soda）やナトリウム化合物に由来", "塩化ナトリウム（食塩）として身近な元素。ナトリウムランプや化学合成、熱媒体などに使われます。"],
+      [12, "Mg", "マグネシウム", 3, 2, "alkaline-earth", "24.305", "ジョセフ・ブラック（存在確認）/ ハンフリー・デービー（単離）", "1755年 / 1808年", "ギリシャのマグネシア地方に由来", "実用金属の中で非常に軽い元素。ノートPCや自動車部品の軽量合金、葉緑素の中心元素として重要です。"],
+      [13, "Al", "アルミニウム", 3, 13, "post-transition", "26.982", "ハンス・クリスティアン・エルステッド / フリードリヒ・ヴェーラー", "1825年 / 1827年", "ミョウバン（Alum）に由来", "地殻中で最も多い金属元素。軽量で耐食性が高く、飲料缶、サッシ、航空機部材などに使われます。"],
+      [14, "Si", "ケイ素", 3, 14, "metalloid", "28.085", "イェンス・ベルセリウス", "1824年", "ラテン語の「火打石（silex）」", "半導体集積回路の中心材料。シリコーン樹脂やガラス、太陽電池など現代文明を支える元素です。"],
+      [15, "P", "リン", 3, 15, "nonmetal", "30.974", "ヘニッヒ・ブラント", "1669年", "ギリシャ語の「光を運ぶもの（phosphoros）」", "DNAやATPの構成要素として生命に必須。肥料、難燃剤、マッチの擦り薬などに使われます。"],
+      [16, "S", "硫黄", 3, 16, "nonmetal", "32.06", "古代から知られる", "古代", "サンスクリット語・ラテン語の硫黄に由来", "黄色い固体として古くから知られます。硫酸の原料やゴムの加硫、殺菌剤などに使われます。"],
+      [17, "Cl", "塩素", 3, 17, "halogen", "35.45", "カール・ヴィルヘルム・シェーレ", "1774年", "ギリシャ語の「淡緑色（chloros）」", "殺菌・漂白作用を持つ元素。水道水の消毒や塩化ビニル樹脂、食塩の構成成分として重要です。"],
+      [18, "Ar", "アルゴン", 3, 18, "noble-gas", "39.948", "ジョン・ウィリアム・ストラット（レイリー卿）/ ウィリアム・ラムゼー", "1894年", "ギリシャ語の「怠惰な・働かない（argos）」", "空気中に約0.93%含まれる貴ガス。溶接のシールドガスや断熱複層ガラス、電球封入ガスに使われます。"],
+      [19, "K", "カリウム", 4, 1, "alkali-metal", "39.098", "ハンフリー・デービー", "1807年", "植物灰の「ポタッシュ（Potash）」に由来", "神経伝達や細胞内の浸透圧維持に不可欠な元素。肥料やカリウム石鹸、医療用電解質などに使われます。"],
+      [20, "Ca", "カルシウム", 4, 2, "alkaline-earth", "40.078", "ハンフリー・デービー", "1808年", "ラテン語の「石灰（calx）」", "骨や歯の主成分であり、セメントや石灰石としても重要。脱酸剤や食品添加物、生体シグナルにも関わります。"],
+      [21, "Sc", "スカンジウム", 4, 3, "transition-metal", "44.956", "ラース・フレデリク・ニルソン", "1879年", "スカンディナヴィア（Scandia）に由来", "アルミニウムに加えると強度と耐熱性が向上する元素。航空機部品や高輝度照明に使われます。"],
+      [22, "Ti", "チタン", 4, 4, "transition-metal", "47.867", "ウィリアム・グレガー / マルティン・ハインリヒ・クラプロート", "1791年 / 1795年", "ギリシャ神話の巨人「ティーターン（Titan）」", "軽量かつ高強度で海水にも強い金属。航空機、医療インプラント、眼鏡フレーム、白色顔料に使われます。"],
+      [23, "V", "バナジウム", 4, 5, "transition-metal", "50.942", "アンドレス・マヌエル・デル・リオ / ニルス・ガブリエル・セフストレーム", "1801年 / 1830年", "北欧の女神「ヴァナディス（Vanadis）」", "鋼鉄に混ぜると靭性と強度が高まる元素。工具鋼やバナジウムレドックス電池などに使われます。"],
+      [24, "Cr", "クロム", 4, 6, "transition-metal", "51.996", "ルイ＝ニコラ・ヴォークラン", "1797年", "ギリシャ語の「色（chroma）」", "多彩な色の化合物を作る金属。ステンレス鋼の耐食性付与やクロムメッキ、顔料に使われます。"],
+      [25, "Mn", "マンガン", 4, 7, "transition-metal", "54.938", "イグナーツ・ゴットフリート・カーン / カール・ヴィルヘルム・シェーレ", "1774年", "マグネシア地方に由来", "製鋼における脱硫・脱酸や強度向上に不可欠。乾電池の正極材料や合金にも使われます。"],
+      [26, "Fe", "鉄", 4, 8, "transition-metal", "55.845", "古代から知られる", "古代", "英語の iron やラテン語 ferrum に由来", "最も広く使われる実用金属。鋼鉄の主成分であり、血液中のヘモグロビンとして酸素運搬にも関わります。"],
+      [27, "Co", "コバルト", 4, 9, "transition-metal", "58.933", "ゲオルク・ブラント", "1735年頃", "ドイツ語の「小鬼・精霊（Kobold）」", "美しい青色顔料（コバルトブルー）や耐熱合金、リチウムイオン電池の正極材などに使われます。"],
+      [28, "Ni", "ニッケル", 4, 10, "transition-metal", "58.693", "アクセル・フレドリク・クロンステット", "1751年", "「悪魔の銅（Kupfernickel）」に由来", "耐食性に優れた銀白色の金属。ステンレス鋼、硬貨、ニッケル水素電池、メッキなどに使われます。"],
+      [29, "Cu", "銅", 4, 11, "transition-metal", "63.546", "古代から知られる", "古代", "キプロス島（Cyprus）に由来", "電気伝導性と熱伝導性が非常に高い赤褐色の金属。電線、モーター、配管、硬貨などに使われます。"],
+      [30, "Zn", "亜鉛", 4, 12, "transition-metal", "65.38", "アンドレアス・ジギスムント・マルクグラーフ", "1746年", "ドイツ語の「亜鉛（Zink）」", "鉄の錆を防ぐ亜鉛メッキ（トタンなど）や真鍮（黄銅）の原料。乾電池や日焼け止めにも使われます。"],
+      [31, "Ga", "ガリウム", 4, 13, "post-transition", "69.723", "ポール＝エミール・ルコック・ド・ボアボードラン", "1875年", "ラテン語の「ガリア（Gallia：フランス）」", "体温程度（約29.8℃）で溶ける珍しい金属。LEDや化合物半導体の材料として重要です。"],
+      [32, "Ge", "ゲルマニウム", 4, 14, "metalloid", "72.630", "クレメンス・ヴィンクラー", "1886年", "ラテン語の「ゲルマニア（Germania：ドイツ）」", "初期のトランジスタや半導体に使われた半金属。光ファイバーや赤外線光学部品にも利用されます。"],
+      [33, "As", "ヒ素", 4, 15, "metalloid", "74.922", "アルベルトゥス・マグヌス（単離とされる）", "1250年頃", "ギリシャ語の「雄黄（arsenikon）」", "半導体（ガリウムヒ素など）や特殊合金に使われます。化合物には毒性があるものもあります。"],
+      [34, "Se", "セレン", 4, 16, "nonmetal", "78.971", "イェンス・ベルセリウス / ヨハン・ゴットリープ・ガーン", "1817年", "ギリシャ語の月「セレネー（Selene）」", "光導電性を持ち、複写機ドラムや太陽電池、ガラスの脱色・着色などに使われます。"],
+      [35, "Br", "臭素", 4, 17, "halogen", "79.904", "アントワーヌ・ジェローム・バラール", "1826年", "ギリシャ語の「悪臭（bromos）」", "常温で赤褐色の液体である唯一の非金属元素。難燃剤や写真感光材、医薬品の合成などに使われます。"],
+      [36, "Kr", "クリプトン", 4, 18, "noble-gas", "83.798", "ウィリアム・ラムゼー / モリス・トラバース", "1898年", "ギリシャ語の「隠されたもの（kryptos）」", "空気中に微量存在する貴ガス。高性能な照明や写真用フラッシュ、レーザーなどに使われます。"],
+      [37, "Rb", "ルビジウム", 5, 1, "alkali-metal", "85.468", "ロベルト・ブンゼン / グスタフ・キルヒホフ", "1861年", "ラテン語の「濃い赤（rubidus）」", "原子時計や特殊ガラス、光電管などに利用されるアルカリ金属です。"],
+      [38, "Sr", "ストロンチウム", 5, 2, "alkaline-earth", "87.62", "ウィリアム・クルックシャンク / アデア・クロフォード / ハンフリー・デービー", "1790年頃 / 1808年", "スコットランドの村ストロンティアンに由来", "炎色反応で鮮やかな紅色を示す元素。花火の赤色やフェライト磁石などに使われます。"],
+      [39, "Y", "イットリウム", 5, 3, "transition-metal", "88.906", "ヨハン・ガドリン", "1794年", "スウェーデンのイッテルビー村に由来", "LEDや蛍光灯の蛍光体、固体レーザー（YAGレーザー）、セラミックスなどに使われます。"],
+      [40, "Zr", "ジルコニウム", 5, 4, "transition-metal", "91.224", "マルティン・ハインリヒ・クラプロート", "1789年", "ジルコン（Zircon）に由来", "中性子を吸収しにくく耐熱・耐食性が高い金属。原子炉燃料被覆管やジルコニアセラミックスに使われます。"],
+      [41, "Nb", "ニオブ", 5, 5, "transition-metal", "92.906", "チャールズ・ハチェット", "1801年", "ギリシャ神話の「ニオベ（Niobe）」", "超電導磁石や高張力鋼、コンデンサなどに使われる希少金属です。"],
+      [42, "Mo", "モリブデン", 5, 6, "transition-metal", "95.95", "カール・ヴィルヘルム・シェーレ", "1778年", "ギリシャ語の「鉛（molybdos）」", "高融点で高温強度に優れる金属。特殊鋼の添加剤や電子部品、潤滑剤（二硫化モリブデン）に使われます。"],
+      [43, "Tc", "テクネチウム", 5, 7, "transition-metal", "[98]", "エミリオ・セグレ / カルロ・ペリエ", "1937年", "ギリシャ語の「人工的な（technetos）」", "人工的に初めて合成された元素。医療用の放射性診断薬（シンチグラフィ）などに利用されます。"],
+      [44, "Ru", "ルテニウム", 5, 8, "transition-metal", "101.07", "カール・エルンスト・クラウス", "1844年", "ラテン語の「ルテニア（Ruthenia：ルーシ地方）」", "白金族元素の一つ。電気接点や触媒、ハードディスクの磁気記録層などに使われます。"],
+      [45, "Rh", "ロジウム", 5, 9, "transition-metal", "102.91", "ウィリアム・ハイド・ウォラストン", "1803年", "ギリシャ語の「バラ色の（rhodon）」", "自動車排ガス浄化触媒や反射鏡、宝飾品のメッキなどに使われる白金族元素です。"],
+      [46, "Pd", "パラジウム", 5, 10, "transition-metal", "106.42", "ウィリアム・ハイド・ウォラストン", "1803年", "小惑星パラス（Pallas）に由来", "水素を大量に吸蔵する性質を持ち、排ガス触媒や電子部品（MLCC）、歯科材料などに使われます。"],
+      [47, "Ag", "銀", 5, 11, "transition-metal", "107.87", "古代から知られる", "古代", "英語の silver やラテン語 argentum に由来", "全元素中で最も高い電気伝導率・熱伝導率を持つ金属。配線材料、太陽光パネル、食器、宝飾品に使われます。"],
+      [48, "Cd", "カドミウム", 5, 12, "transition-metal", "112.41", "フリードリヒ・シュトロマイヤー", "1817年", "ラテン語の「カラミンの（cadmia）」", "ニッケル・カドミウム電池や顔料などに使われてきました。環境や健康への影響に配慮して管理されます。"],
+      [49, "In", "インジウム", 5, 13, "post-transition", "114.82", "フェルディナント・ライヒ / ヒエロニムス・テオドール・リヒター", "1863年", "インディゴ色のスペクトル線（indicum）に由来", "透明で電気を通すITO膜の原料として、タッチパネルや液晶ディスプレイに広く使われます。"],
+      [50, "Sn", "スズ", 5, 14, "post-transition", "118.71", "古代から知られる", "古代", "ラテン語の stannum に由来", "軟らかく耐食性があり、青銅やはんだの主成分として古くから使われます。缶の内面メッキにも利用されます。"],
+      [51, "Sb", "アンチモン", 5, 15, "metalloid", "121.76", "古代から知られる（体系的研究は15〜17世紀）", "古代", "ラテン語の stibium / antimonium に由来", "難燃剤や鉛蓄電池の合金、半導体材料などに使われる半金属です。"],
+      [52, "Te", "テルル", 5, 16, "metalloid", "127.60", "フランツ＝ヨーゼフ・ミュラー・フォン・ライヒェンシュタイン", "1782年", "ラテン語の「地球（tellus）」", "熱電変換材料や太陽電池、合金の被削性改善などに使われる半金属です。"],
+      [53, "I", "ヨウ素", 5, 17, "halogen", "126.90", "ベルナール・クールトワ", "1811年", "ギリシャ語の「すみれ色（iodes）」", "甲状腺ホルモンの材料として不可欠な元素。うがい薬・消毒液や偏光フィルム、造影剤などに使われます。"],
+      [54, "Xe", "キセノン", 5, 18, "noble-gas", "131.29", "ウィリアム・ラムゼー / モリス・トラバース", "1898年", "ギリシャ語の「見知らぬ・異質な（xenos）」", "重い貴ガスで、高輝度ランプやイオンエンジン、麻酔・画像診断などの研究に利用されます。"],
+      [55, "Cs", "セシウム", 6, 1, "alkali-metal", "132.91", "ロベルト・ブンゼン / グスタフ・キルヒホフ", "1860年", "ラテン語の「空色（caesius）」", "秒の定義に使われるセシウム原子時計の基準元素として有名です。"],
+      [56, "Ba", "バリウム", 6, 2, "alkaline-earth", "137.33", "カール・ヴィルヘルム・シェーレ（酸化物）/ ハンフリー・デービー（単離）", "1774年 / 1808年", "ギリシャ語の「重い（barys）」", "硫酸バリウムはX線造影剤や白色顔料に使われます。電子部品の誘電体にも利用されます。"],
+      [57, "La", "ランタン", 6, 3, "lanthanide", "138.91", "カール・グスタフ・モサンデル", "1839年", "ギリシャ語の「隠れる（lanthanein）」", "ランタノイド最初の元素。ニッケル水素電池の合金や光学レンズ、触媒などに使われます。"],
+      [58, "Ce", "セリウム", 6, 3, "lanthanide", "140.12", "イェンス・ベルセリウス / ヴィルヘルム・ヒージンガー", "1803年", "準惑星ケレス（Ceres）に由来", "ガラス研磨剤や自動車排ガス触媒、ライターの火打石合金などに広く使われます。"],
+      [59, "Pr", "プラセオジム", 6, 3, "lanthanide", "140.91", "カール・アウエル・フォン・ヴェルスバッハ", "1885年", "ギリシャ語の「緑色の双子（prasios didymos）」", "強力な永久磁石の添加剤やガラスの着色、溶接用ゴーグルのフィルターに使われます。"],
+      [60, "Nd", "ネオジム", 6, 3, "lanthanide", "144.24", "カール・アウエル・フォン・ヴェルスバッハ", "1885年", "ギリシャ語の「新しい双子（neos didymos）」", "世界最強クラスのネオジム磁石の主成分。モーター、スピーカー、風力発電機などに不可欠です。"],
+      [61, "Pm", "プロメチウム", 6, 3, "lanthanide", "[145]", "ジェイコブ・マチンスキー / ローレンス・グレイデン / チャールズ・コリエル", "1945年", "ギリシャ神話の「プロメテウス（Prometheus）」", "放射性ランタノイドで、特殊な電池や蛍光表示の研究に用いられます。"],
+      [62, "Sm", "サマリウム", 6, 3, "lanthanide", "150.36", "ポール＝エミール・ルコック・ド・ボアボードラン", "1879年", "サマルスキー石（Samarskite）に由来", "耐熱性に優れたサマリウム・コバルト磁石の原料として利用されます。"],
+      [63, "Eu", "ユウロピウム", 6, 3, "lanthanide", "151.96", "ウジェーヌ＝アナトール・ドマルセー", "1901年", "ヨーロッパ（Europe）に由来", "赤色や青色の蛍光体材料として、ディスプレイや蛍光灯、偽造防止インクに使われます。"],
+      [64, "Gd", "ガドリニウム", 6, 3, "lanthanide", "157.25", "ジャン・シャルル・ガリサール・ド・マリニャック", "1880年", "化学者ヨハン・ガドリンに由来", "強い常磁性や中性子吸収能を持ち、MRIの造影剤や原子炉制御材などに使われます。"],
+      [65, "Tb", "テルビウム", 6, 3, "lanthanide", "158.93", "カール・グスタフ・モサンデル", "1843年", "スウェーデンのイッテルビー村に由来", "緑色蛍光体や磁石の保磁力向上、磁歪材料などに利用されます。"],
+      [66, "Dy", "ジスプロシウム", 6, 3, "lanthanide", "162.50", "ポール＝エミール・ルコック・ド・ボアボードラン", "1886年", "ギリシャ語の「近づきにくい（dysprositos）」", "高温環境でもネオジム磁石の磁力を保つために添加される重要なレアアースです。"],
+      [67, "Ho", "ホルミウム", 6, 3, "lanthanide", "164.93", "ペール・テオドール・クレーヴ", "1878年", "ストックホルム（Holmia）に由来", "最も強い磁気モーメントを持つ元素の一つで、医療用レーザーや磁極材料に使われます。"],
+      [68, "Er", "エルビウム", 6, 3, "lanthanide", "167.26", "カール・グスタフ・モサンデル", "1843年", "スウェーデンのイッテルビー村に由来", "光ファイバー通信の信号を増幅する光増幅器や、ピンク色のガラス着色に使われます。"],
+      [69, "Tm", "ツリウム", 6, 3, "lanthanide", "168.93", "ペール・テオドール・クレーヴ", "1879年", "伝説の地「トゥーレ（Thule）」に由来", "携帯型X線装置やレーザー、セラミックスなどに利用される希少なランタノイドです。"],
+      [70, "Yb", "イッテルビウム", 6, 3, "lanthanide", "173.05", "ジャン・シャルル・ガリサール・ド・マリニャック", "1878年", "スウェーデンのイッテルビー村に由来", "光格子時計（超高精度な時計）やファイバーレーザー、応力ゲージなどに使われます。"],
+      [71, "Lu", "ルテチウム", 6, 3, "lanthanide", "174.97", "ジョルジュ・ユルバン / カール・アウエル・フォン・ヴェルスバッハ", "1907年", "パリの古名「ルテティア（Lutetia）」", "ランタノイド最後の元素。PETスキャン用シンチレータや触媒などに使われます。"],
+      [72, "Hf", "ハフニウム", 6, 4, "transition-metal", "178.49", "ディルク・コスター / ジョルジュ・ド・ヘヴェシー", "1923年", "コペンハーゲンのラテン名「ハフニア（Hafnia）」", "ジルコニウムと非常に似た性質を持ち、原子炉制御棒や半導体の高誘電率膜に使われます。"],
+      [73, "Ta", "タンタル", 6, 5, "transition-metal", "180.95", "アンダース・グスタフ・エケベリ", "1802年", "ギリシャ神話の「タンタロス（Tantalos）」", "高い耐食性と静電容量を持ち、スマホやPCのタンタルコンデンサや医療器具に使われます。"],
+      [74, "W", "タングステン", 6, 6, "transition-metal", "183.84", "ファン・ホセ・エルヤル / ファウスト・エルヤル", "1783年", "スウェーデン語の「重い石（tung sten）」", "全元素中で最も融点が高い金属（約3422℃）。白熱電球のフィラメントや超硬工具に使われます。"],
+      [75, "Re", "レニウム", 6, 7, "transition-metal", "186.21", "ヴァルター・ノダック / イダ・タッケ / オットー・ベルク", "1925年", "ライン川のラテン名「レヌス（Rhenus）」", "非常に融点が高く、ジェットエンジンの超耐熱合金や石油改質触媒に使われます。"],
+      [76, "Os", "オスミウム", 6, 8, "transition-metal", "190.23", "スミソン・テナント", "1803年", "ギリシャ語の「におい（osme）」", "天然に存在する元素の中で最も密度が大きい金属の一つ。万年筆のペン先や合金に使われます。"],
+      [77, "Ir", "イリジウム", 6, 9, "transition-metal", "192.22", "スミソン・テナント", "1803年", "ギリシャの虹の女神「イリス（Iris）」", "極めて高い耐食性を持ち、スパークプラグの電極や坩堝（るつぼ）などに使われます。"],
+      [78, "Pt", "白金", 6, 10, "transition-metal", "195.08", "アントニオ・デ・ウジョーア（記録）/ 18世紀の研究者", "1735年頃", "スペイン語の「小さな銀（platina）」", "化学的に安定で触媒作用に優れる貴金属。燃料電池触媒、排ガス触媒、宝飾品に使われます。"],
+      [79, "Au", "金", 6, 11, "transition-metal", "196.97", "古代から知られる", "古代", "英語の gold やラテン語 aurum に由来", "錆びにくく展性・延性に極めて優れた黄金色の金属。電子部品の接点、投資、宝飾品に使われます。"],
+      [80, "Hg", "水銀", 6, 12, "transition-metal", "200.59", "古代から知られる", "古代", "ラテン語の hydrargyrum（液体の銀）に由来", "常温・常圧で液体の唯一の金属元素。温度計や蛍光灯などに使われてきましたが、現在は代替が進んでいます。"],
+      [81, "Tl", "タリウム", 6, 13, "post-transition", "204.38", "ウィリアム・クルックス", "1861年", "ギリシャ語の「緑の若枝（thallos）」", "光学ガラスや放射線検出器、特殊合金などに利用されます。"],
+      [82, "Pb", "鉛", 6, 14, "post-transition", "207.2", "古代から知られる", "古代", "ラテン語の plumbum に由来", "柔らかく重く、放射線遮蔽や鉛蓄電池の電極などに利用されてきました。"],
+      [83, "Bi", "ビスマス", 6, 15, "post-transition", "208.98", "クロード・フランソワ・ジョフロワ（確認）", "1753年", "ドイツ語の「白い塊（Wismut）」に由来", "階段状の美しい結晶を作ることがあり、鉛フリーはんだや医薬品、顔料などに使われます。"],
+      [84, "Po", "ポロニウム", 6, 16, "metalloid", "[209]", "マリ・キュリー / ピエール・キュリー", "1898年", "マリ・キュリーの祖国ポーランド（Polonia）に由来", "キュリー夫妻が最初に発見した放射性元素の一つで、静電気除去装置などに使われます。"],
+      [85, "At", "アスタチン", 6, 17, "halogen", "[210]", "デール・R・コルソン / ケネス・ロス・マッケンジー / エミリオ・セグレ", "1940年", "ギリシャ語の「不安定な（astatos）」", "非常に希少で放射性の強いハロゲン元素で、がん治療などの研究対象となっています。"],
+      [86, "Rn", "ラドン", 6, 18, "noble-gas", "[222]", "フリードリヒ・エルンスト・ドルン", "1900年", "ラジウム（Radium）に由来", "ラジウムの崩壊によって生じる放射性の貴ガス元素です。"],
+      [87, "Fr", "フランシウム", 7, 1, "alkali-metal", "[223]", "マルグリット・ペレー", "1939年", "フランス（France）に由来", "天然に存在する元素の中で最も不安定で希少なアルカリ金属の一つです。"],
+      [88, "Ra", "ラジウム", 7, 2, "alkaline-earth", "[226]", "マリ・キュリー / ピエール・キュリー", "1898年", "ラテン語の「光線（radius）」", "強い放射能を持つアルカリ土類金属で、発見当時は夜光塗料や放射線研究に用いられました。"],
+      [89, "Ac", "アクチニウム", 7, 3, "actinide", "[227]", "アンドレ＝ルイ・ドビエルヌ", "1899年", "ギリシャ語の「光線・放射（aktis）」", "アクチノイド最初の元素。強い放射性を持ち、中性子源や医療研究などに利用されます。"],
+      [90, "Th", "トリウム", 7, 3, "actinide", "232.04", "イェンス・ベルセリウス", "1828年", "北欧の雷神「トール（Thor）」", "天然に存在する放射性元素で、原子炉燃料や高耐熱合金、光学レンズなどに研究・利用されます。"],
+      [91, "Pa", "プロトアクチニウム", 7, 3, "actinide", "231.04", "ウィリアム・クルックス / カシミール・ファヤンス / オットー・ハーン / リーゼ・マイトナー", "1913年 / 1917年", "ギリシャ語で「アクチニウムの前駆体（protos + actinium）」", "希少で放射性の強いアクチノイド元素で、主に基礎研究の対象となっています。"],
+      [92, "U", "ウラン", 7, 3, "actinide", "238.03", "マルティン・ハインリヒ・クラプロート", "1789年", "天王星「ウラヌス（Uranus）」に由来", "天然に存在する最も重い元素の一つで、原子力発電の燃料などに用いられます。"],
+      [93, "Np", "ネプツニウム", 7, 3, "actinide", "[237]", "エドウィン・マクミラン / フィリップ・エイベルソン", "1940年", "海王星「ネプチューン（Neptune）」に由来", "ウラン（天王星）の次の元素であることから海王星にちなんで名付けられた超ウラン元素です。"],
+      [94, "Pu", "プルトニウム", 7, 3, "actinide", "[244]", "グレン・シーボーグ / ジョセフ・ケネディ / エドウィン・マクミラン / アーサー・ウォール", "1940年〜1941年", "冥王星「プルート（Pluto）」に由来", "ネプツニウムの次に発見された超ウラン元素で、原子力利用や宇宙探査機の原子力電池に使われます。"],
+      [95, "Am", "アメリシウム", 7, 3, "actinide", "[243]", "グレン・シーボーグ / ラルフ・ジェームズ / レオン・モーガン / アルバート・ギオルソ", "1944年", "アメリカ大陸（America）に由来", "人工合成されたアクチノイド元素で、煙感知器や工業用ゲージなどに利用されます。"],
+      [96, "Cm", "キュリウム", 7, 3, "actinide", "[247]", "グレン・シーボーグ / ラルフ・ジェームズ / アルバート・ギオルソ", "1944年", "マリ・キュリーとピエール・キュリーに由来", "キュリー夫妻の名を冠した元素で、火星探査機の分析装置（α線X線分光計）などに使われます。"],
+      [97, "Bk", "バークリウム", 7, 3, "actinide", "[247]", "スタンリー・トンプソン / アルバート・ギオルソ / グレン・シーボーグ", "1949年", "カリフォルニア大学バークレー校に由来", "バークレーで合成された超ウラン元素で、重い元素合成のターゲット材料などに使われます。"],
+      [98, "Cf", "カリホルニウム", 7, 3, "actinide", "[251]", "スタンリー・トンプソン / ケネス・ストリート・Jr / アルバート・ギオルソ / グレン・シーボーグ", "1950年", "カリフォルニア州（California）に由来", "強力な中性子源となる放射性元素で、原子炉の始動や非破壊検査などに使われます。"],
+      [99, "Es", "アインスタイニウム", 7, 3, "actinide", "[252]", "アルバート・ギオルソ / グレン・シーボーグらの研究チーム", "1952年", "物理学者アルベルト・アインシュタインに由来", "水爆実験の残骸から発見された元素で、超重元素合成の研究などに用いられます。"],
+      [100, "Fm", "フェルミウム", 7, 3, "actinide", "[257]", "アルバート・ギオルソ / グレン・シーボーグらの研究チーム", "1952年", "物理学者エンリコ・フェルミに由来", "原子炉の父と呼ばれるエンリコ・フェルミにちなんで命名された元素です。"],
+      [101, "Md", "メンデレビウム", 7, 3, "actinide", "[258]", "アルバート・ギオルソ / グレン・シーボーグらの研究チーム", "1955年", "周期表を考案したドミトリ・メンデレーエフに由来", "周期表の提唱者メンデレーエフに敬意を表して名付けられた超ウラン元素です。"],
+      [102, "No", "ノーベリウム", 7, 3, "actinide", "[259]", "アルベルト・ギオルソ / グレン・シーボーグらの研究チーム（1958年頃）", "1958年頃", "アルフレッド・ノーベルに由来", "ダイナマイトの発明者でありノーベル賞の創設者であるアルフレッド・ノーベルにちなみます。"],
+      [103, "Lr", "ローレンシウム", 7, 3, "actinide", "[266]", "アルバート・ギオルソらの研究チーム", "1961年", "サイクロトロンの発明者アーネスト・ローレンスに由来", "アクチノイド最後の元素で、加速器科学に貢献したローレンスにちなんで名付けられました。"],
+      [104, "Rf", "ラザホージウム", 7, 4, "transition-metal", "[267]", "ドゥブナ合同原子核研究所 / カリフォルニア大学バークレー校", "1964年 / 1969年", "原子核物理学の父アーネスト・ラザフォードに由来", "第7周期・4族の超重元素で、原子核の性質を調べる研究で合成されます。"],
+      [105, "Db", "ドブニウム", 7, 5, "transition-metal", "[268]", "ドゥブナ合同原子核研究所 / カリフォルニア大学バークレー校", "1967年 / 1970年", "ロシアの研究都市ドゥブナ（Dubna）に由来", "超重元素の一つで、短寿命の放射性同位体として加速器で生成されます。"],
+      [106, "Sg", "シーボーギウム", 7, 6, "transition-metal", "[269]", "アルバート・ギオルソらの研究チーム", "1974年", "化学者グレン・シーボーグに由来", "存命中に自身の名前が元素名となった珍しい例の一つである超重元素です。"],
+      [107, "Bh", "ボーリウム", 7, 7, "transition-metal", "[270]", "重イオン研究所（GSI・ダルムシュタット）", "1981年", "量子論の物理学者ニールス・ボーアに由来", "原子構造のモデルを築いたニールス・ボーアにちなんで命名された7族元素です。"],
+      [108, "Hs", "ハッシウム", 7, 8, "transition-metal", "[277]", "重イオン研究所（GSI・ダルムシュタット）", "1984年", "研究所があるヘッセン州（Hassia）に由来", "ドイツのヘッセン州にちなんで名付けられた第7周期・8族の超重元素です。"],
+      [109, "Mt", "マイトネリウム", 7, 9, "transition-metal", "[278]", "重イオン研究所（GSI・ダルムシュタット）", "1982年", "物理学者リーゼ・マイトナーに由来", "核分裂の解明に貢献したリーゼ・マイトナーにちなんで命名されました。"],
+      [110, "Ds", "ダームスタチウム", 7, 10, "transition-metal", "[281]", "重イオン研究所（GSI・ダルムシュタット）", "1994年", "合成が行われた都市ダルムシュタットに由来", "ドイツのダルムシュタットにちなんで名付けられた第7周期・10族元素です。"],
+      [111, "Rg", "レントゲニウム", 7, 11, "transition-metal", "[282]", "重イオン研究所（GSI・ダルムシュタット）", "1994年", "X線を発見したヴィルヘルム・レントゲンに由来", "初のノーベル物理学賞受賞者レントゲンにちなんだ11族の超重元素です。"],
+      [112, "Cn", "コペルニシウム", 7, 12, "transition-metal", "[285]", "ジグルド・ホフマンらの研究チーム（GSI）", "1996年", "天文学者ニコラウス・コペルニクスに由来", "地動説を唱えたコペルニクスにちなみ、12族元素として位置づけられています。"],
+      [113, "Nh", "ニホニウム", 7, 13, "post-transition", "[286]", "理化学研究所（森田浩介らの研究チーム）", "2004年（2016年正式命名）", "日本（Nihon）に由来", "アジアで初めて命名された元素であり、理化学研究所のグループによって合成・確認されました。"],
+      [114, "Fl", "フレロビウム", 7, 14, "post-transition", "[289]", "ドゥブナ合同原子核研究所 / ローレンス・リバモア国立研究所", "1999年", "物理学者ゲオルギー・フリョロフに由来", "超重元素合成に貢献したフリョロフにちなむ第7周期・14族元素です。"],
+      [115, "Mc", "モスコビウム", 7, 15, "post-transition", "[290]", "ドゥブナ合同原子核研究所 / ローレンス・リバモア国立研究所", "2003年", "モスクワ（Moscow）地域に由来", "モスクワ周辺の研究拠点にちなんで命名された15族の超重元素です。"],
+      [116, "Lv", "リバモリウム", 7, 16, "post-transition", "[293]", "ドゥブナ合同原子核研究所 / ローレンス・リバモア国立研究所", "2000年", "ローレンス・リバモア国立研究所に由来", "共同研究を行ったリバモアにちなんで命名された16族元素です。"],
+      [117, "Ts", "テネシン", 7, 17, "halogen", "[294]", "オークリッジ国立研究所 / バンダービルト大学 / ドゥブナなど", "2010年", "テネシー州（Tennessee）に由来", "17族（ハロゲン）に位置づけられる超重元素で、テネシー州にちなんで命名されました。"],
+      [118, "Og", "オガネソン", 7, 18, "noble-gas", "[294]", "ドゥブナ合同原子核研究所 / ローレンス・リバモア国立研究所", "2002年", "物理学者ユーリ・オガネシアンに由来", "現在（第7周期）で最も原子番号が大きい18族元素として知られています。"]
+    ];
+
+    const ELEMENTS = RAW_ELEMENTS.map(([number, symbol, name, period, group, category, mass, discoverer, year, origin, description]) => ({
+      number, symbol, name, period, group, category, mass, discoverer, year, origin, description
+    }));
+
+    let selectedCategory = null;
+    let searchQuery = "";
+    let currentModalIndex = null;
+
+    const periodicGrid = document.getElementById("periodicGrid");
+    const categoryButtons = document.getElementById("categoryButtons");
+    const categoryDetailPanel = document.getElementById("categoryDetailPanel");
+    const visibleCount = document.getElementById("visibleCount");
+    const searchInput = document.getElementById("searchInput");
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+
+    const elementModal = document.getElementById("elementModal");
+    const guideModal = document.getElementById("guideModal");
+    const mnemonicModal = document.getElementById("mnemonicModal");
+
+    function matchesSearch(el) {
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.trim().toLowerCase();
+      return (
+        String(el.number) === q ||
+        el.symbol.toLowerCase().includes(q) ||
+        el.name.toLowerCase().includes(q) ||
+        el.discoverer.toLowerCase().includes(q)
+      );
+    }
+
+    function matchesCategory(el) {
+      if (!selectedCategory) return true;
+      return el.category === selectedCategory;
+    }
+
+    function renderCategoryButtons() {
+      categoryButtons.innerHTML = "";
+      Object.entries(CATEGORIES).forEach(([key, info]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-btn ${info.css}`;
+        if (selectedCategory === key) btn.classList.add("active");
+        else if (selectedCategory) btn.classList.add("dimmed");
+        btn.textContent = info.label;
+        btn.addEventListener("click", () => {
+          selectedCategory = selectedCategory === key ? null : key;
+          updateAll();
+        });
+        categoryButtons.appendChild(btn);
+      });
+    }
+
+    function renderCategoryDetailPanel() {
+      if (!selectedCategory) {
+        categoryDetailPanel.hidden = true;
+        categoryDetailPanel.innerHTML = "";
+        return;
+      }
+      const info = CATEGORIES[selectedCategory];
+      categoryDetailPanel.hidden = false;
+      categoryDetailPanel.innerHTML = `
+        <h3>${info.label}の共通点・特徴</h3>
+        <table class="cute-table" style="margin:6px 0 0;">
+          <tbody>
+            <tr><th>概要</th><td>${info.summary}</td></tr>
+            <tr><th>共通点</th><td><ul style="margin:0; padding-left:18px;">${info.points.map(pt => `<li>${pt}</li>`).join("")}</ul></td></tr>
+            <tr><th>代表例</th><td>${info.examples}</td></tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function createElementCard(el) {
+      const catInfo = CATEGORIES[el.category];
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `element-card ${catInfo ? catInfo.css : ""}`;
+      const isMatch = matchesSearch(el) && matchesCategory(el);
+      if (!isMatch) {
+        card.classList.add("dimmed");
+      } else if (selectedCategory || searchQuery.trim()) {
+        card.classList.add("highlighted");
+      }
+      card.innerHTML = `
+        <div class="el-top">
+          <span>${el.number}</span>
+          <span>${el.period}周期</span>
+        </div>
+        <div class="el-symbol">${el.symbol}</div>
+        <div class="el-name">${el.name}</div>
+      `;
+      card.addEventListener("click", () => openElementModal(el.number - 1));
+      return card;
+    }
+
+    function renderPeriodicTable() {
+      periodicGrid.innerHTML = "";
+
+      const corner = document.createElement("div");
+      corner.className = "axis-label";
+      corner.textContent = "族";
+      periodicGrid.appendChild(corner);
+
+      for (let g = 1; g <= 18; g++) {
+        const gLabel = document.createElement("div");
+        gLabel.className = "axis-label";
+        gLabel.textContent = g;
+        periodicGrid.appendChild(gLabel);
+      }
+
+      const mainMap = new Map();
+      ELEMENTS.forEach(el => {
+        if (el.category === "lanthanide" || el.category === "actinide") return;
+        mainMap.set(`${el.period}-${el.group}`, el);
+      });
+
+      for (let p = 1; p <= 7; p++) {
+        const pLabel = document.createElement("div");
+        pLabel.className = "axis-label";
+        pLabel.textContent = `${p}`;
+        periodicGrid.appendChild(pLabel);
+
+        for (let g = 1; g <= 18; g++) {
+          if (p === 6 && g === 3) {
+            const note = document.createElement("div");
+            note.className = "element-card cat-lanthanide";
+            note.style.cursor = "default";
+            note.innerHTML = `<div class="el-top"><span>57-71</span></div><div class="el-symbol" style="font-size:0.85rem;">La-Lu</div><div class="el-name">下段参照</div>`;
+            periodicGrid.appendChild(note);
+            continue;
+          }
+          if (p === 7 && g === 3) {
+            const note = document.createElement("div");
+            note.className = "element-card cat-actinide";
+            note.style.cursor = "default";
+            note.innerHTML = `<div class="el-top"><span>89-103</span></div><div class="el-symbol" style="font-size:0.85rem;">Ac-Lr</div><div class="el-name">下段参照</div>`;
+            periodicGrid.appendChild(note);
+            continue;
+          }
+
+          const el = mainMap.get(`${p}-${g}`);
+          if (el) {
+            periodicGrid.appendChild(createElementCard(el));
+          } else {
+            periodicGrid.appendChild(document.createElement("div"));
+          }
+        }
+      }
+
+      const spacer = document.createElement("div");
+      spacer.className = "series-spacer";
+      periodicGrid.appendChild(spacer);
+
+      const lanLabel = document.createElement("div");
+      lanLabel.className = "series-label";
+      lanLabel.textContent = "ランタノイド";
+      periodicGrid.appendChild(lanLabel);
+
+      ELEMENTS.filter(el => el.category === "lanthanide").forEach(el => {
+        periodicGrid.appendChild(createElementCard(el));
+      });
+      periodicGrid.appendChild(document.createElement("div"));
+      periodicGrid.appendChild(document.createElement("div"));
+
+      const actLabel = document.createElement("div");
+      actLabel.className = "series-label";
+      actLabel.textContent = "アクチノイド";
+      periodicGrid.appendChild(actLabel);
+
+      ELEMENTS.filter(el => el.category === "actinide").forEach(el => {
+        periodicGrid.appendChild(createElementCard(el));
+      });
+      periodicGrid.appendChild(document.createElement("div"));
+      periodicGrid.appendChild(document.createElement("div"));
+    }
+
+    function updateVisibleCount() {
+      const count = ELEMENTS.filter(el => matchesSearch(el) && matchesCategory(el)).length;
+      visibleCount.textContent = `表示中: ${count} / ${ELEMENTS.length} 元素`;
+    }
+
+    function updateAll() {
+      renderCategoryButtons();
+      renderCategoryDetailPanel();
+      renderPeriodicTable();
+      updateVisibleCount();
+    }
+
+    function openElementModal(index) {
+      if (index < 0) index = ELEMENTS.length - 1;
+      if (index >= ELEMENTS.length) index = 0;
+      currentModalIndex = index;
+      const el = ELEMENTS[index];
+      const catInfo = CATEGORIES[el.category];
+
+      document.getElementById("elModalTitle").textContent = `${el.name}（${el.symbol}）`;
+      document.getElementById("elModalSub").textContent = `原子番号 ${el.number} ／ 第${el.period}周期・${el.group}族`;
+      document.getElementById("elModalNumSym").textContent = `${el.number} ／ ${el.symbol}`;
+      document.getElementById("elModalMass").textContent = el.mass;
+      document.getElementById("elModalGroup").textContent = `${el.period}周期 / ${el.group}族 / ${catInfo ? catInfo.label : el.category}`;
+      document.getElementById("elModalDisc").textContent = `${el.discoverer}（${el.year}）`;
+      document.getElementById("elModalOrigin").textContent = el.origin;
+      document.getElementById("elModalDesc").textContent = el.description;
+      document.getElementById("elModalCatCommon").textContent = catInfo
+        ? `${catInfo.label}：${catInfo.summary}（${catInfo.points.join(" / ")}）`
+        : "";
+
+      elementModal.hidden = false;
+    }
+
+    function closeElementModal() {
+      elementModal.hidden = true;
+      currentModalIndex = null;
+    }
+
+    function renderGuideModalContent() {
+      const container = document.getElementById("guideModalContent");
+      container.innerHTML = `
+        <table class="cute-table">
+          <thead>
+            <tr>
+              <th>分類</th>
+              <th>共通点・特徴</th>
+              <th>代表例</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${Object.values(CATEGORIES).map(info => `
+              <tr>
+                <td><strong>${info.label}</strong></td>
+                <td>
+                  <div style="margin-bottom:4px;">${info.summary}</div>
+                  <ul style="margin:0; padding-left:18px;">${info.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+                </td>
+                <td>${info.examples}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      updateAll();
+    });
+
+    resetFilterBtn.addEventListener("click", () => {
+      selectedCategory = null;
+      searchQuery = "";
+      searchInput.value = "";
+      updateAll();
+    });
+
+    document.getElementById("closeElModalBtn").addEventListener("click", closeElementModal);
+    document.getElementById("closeElModalBottomBtn").addEventListener("click", closeElementModal);
+    document.getElementById("prevElBtn").addEventListener("click", () => {
+      if (currentModalIndex !== null) openElementModal(currentModalIndex - 1);
+    });
+    document.getElementById("nextElBtn").addEventListener("click", () => {
+      if (currentModalIndex !== null) openElementModal(currentModalIndex + 1);
+    });
+
+    elementModal.addEventListener("click", e => {
+      if (e.target === elementModal) closeElementModal();
+    });
+
+    document.getElementById("openGuideBtn").addEventListener("click", () => {
+      renderGuideModalContent();
+      guideModal.hidden = false;
+    });
+    document.getElementById("closeGuideModalBtn").addEventListener("click", () => {
+      guideModal.hidden = true;
+    });
+    guideModal.addEventListener("click", e => {
+      if (e.target === guideModal) guideModal.hidden = true;
+    });
+
+    document.getElementById("openMnemonicBtn").addEventListener("click", () => {
+      mnemonicModal.hidden = false;
+    });
+    document.getElementById("closeMnemonicModalBtn").addEventListener("click", () => {
+      mnemonicModal.hidden = true;
+    });
+    mnemonicModal.addEventListener("click", e => {
+      if (e.target === mnemonicModal) mnemonicModal.hidden = true;
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!elementModal.hidden) {
+        if (e.key === "ArrowLeft" && currentModalIndex !== null) openElementModal(currentModalIndex - 1);
+        if (e.key === "ArrowRight" && currentModalIndex !== null) openElementModal(currentModalIndex + 1);
+        if (e.key === "Escape") closeElementModal();
+      } else if (!guideModal.hidden && e.key === "Escape") {
+        guideModal.hidden = true;
+      } else if (!mnemonicModal.hidden && e.key === "Escape") {
+        mnemonicModal.hidden = true;
+      }
+    });
+
+    updateAll();
+  </script>
+</body>
+</html>
